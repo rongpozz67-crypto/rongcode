@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Garden</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f8ff;
+            margin: 0;
+        }
+
+        .garden {
+            display: flex;
+            gap: 20px;
+        }
+
+        .flower {
+            font-size: 50px;
+            animation: bloom 2s infinite ease-in-out;
+        }
+
+        /* Delays make them bloom at different times */
+        .f1 { animation-delay: 0s; }
+        .f2 { animation-delay: 0.5s; }
+        .f3 { animation-delay: 1s; }
+        .f4 { animation-delay: 1.5s; }
+
+        @keyframes bloom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garden">
+        <div class="flower f1">🌷</div>
+        <div class="flower f2">🌸</div>
+        <div class="flower f3">🌻</div>
+        <div class="flower f4">🌼</div>
+    </div>
+
+</body>
+</html>

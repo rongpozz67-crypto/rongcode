@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+            /* Day to Night Gradient Animation */
+            animation: skyGradient 10s infinite alternate;
+            overflow: hidden;
+        }
+        @keyframes skyGradient {
+            0% { background: linear-gradient(135deg, #ffccd5, #ffe6f0); } /* Day */
+            100% { background: linear-gradient(135deg, #2c3e50, #000000); } /* Night */
+        }
+        .container { text-align: center; color: white; }
+        /* Simple Falling Heart */
+        .heart { position: absolute; animation: fall linear infinite; }
+        @keyframes fall {
+            to { top: 100vh; }
+        }
+    </style>
+</head>
+<style>
+img{
+    width: 160px;
+    height:160px;
+    left:450px;
+    right:450px;
+}
+</style>
+<img>
+<img src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-6/646881668_122186038994478279_4067196658726199002_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFko5TZvYXOD2Q0GkLO94XaZK0c4dhPGtpkrRzh2E8a2v4fyCxHoVI7eNzEebUP1TBugP8EOcGlTQvEaLF8bebQ&_nc_ohc=zIkR0ywtpf4Q7kNvwHEuACi&_nc_oc=AdlcC0tD6AfQcS46K9mQxikNSWZd36tULIXVbsVJ0XBPZj6Cbhs_sWb8WQqmXyAf-6M&_nc_zt=23&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=e0f2GtSD2UQqF36veuP4gQ&_nc_ss=8&oh=00_AfwvZLlMkvpx8p0k-thrmemGQhArgLojEWjaiQVrx_GQiw&oe=69B41406" alt="" srcset="">
+</img>
+<body>
+    <div class="container"><h1>Valentine's Day & Night</h1></div>
+    <script>
+        // Minimal JS to create falling hearts [14]
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️'; heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>

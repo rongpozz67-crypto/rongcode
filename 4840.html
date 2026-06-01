@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud and Heart Animation</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Cloud Animation */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            animation: moveClouds linear infinite;
+            opacity: 0.8;
+        }
+
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud::after { width: 50px; height: 50px; top: -25px; left: 15px; }
+        .cloud::before { width: 40px; height: 40px; top: -15px; left: 50px; }
+
+        .c1 { width: 100px; height: 40px; top: 10%; animation-duration: 20s; }
+        .c2 { width: 150px; height: 60px; top: 30%; animation-duration: 30s; animation-delay: -5s; }
+
+        @keyframes moveClouds {
+            from { left: -200px; }
+            to { left: 100%; }
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            color: #e2264d;
+            font-size: 20px;
+            animation: fallHearts linear infinite;
+        }
+
+        @keyframes fallHearts {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Positioning multiple hearts */
+        .h1 { left: 10%; animation-duration: 5s; }
+        .h2 { left: 30%; animation-duration: 7s; animation-delay: 1s; }
+        .h3 { left: 50%; animation-duration: 6s; animation-delay: 2s; }
+        .h4 { left: 70%; animation-duration: 8s; animation-delay: 0.5s; }
+        .h5 { left: 90%; animation-duration: 5s; animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <div class="heart h1">❤</div>
+    <div class="heart h2">❤</div>
+    <div class="heart h3">❤</div>
+    <div class="heart h4">❤</div>
+    <div class="heart h5">❤</div>
+
+</body>
+</html>
